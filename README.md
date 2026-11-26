@@ -297,6 +297,7 @@ Diffusion models synthesize complex data by learning to invert a gradual noise-a
 # Prompt Type: Everyday Functioning Prompt
 # Prompt:
 Describe the different Generative AI architectures and explain how they generate new content. Discuss their applications in text generation, image creation, audio, video, healthcare, education, and engineering, with suitable examples.
+# ChatGPT Response
 ## Generative AI Architectures and Their Applications
 ## Introduction
 Generative Artificial Intelligence (Generative AI) is a branch of AI that learns patterns from existing data and generates new content such as text, images, audio, videos, and designs.
