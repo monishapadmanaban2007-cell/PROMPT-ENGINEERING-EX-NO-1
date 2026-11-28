@@ -387,9 +387,304 @@ Best for sequential reasoning, code, and language: Transformers (and hybrid SSMs
 Best for high-detail visual, video, and audio synthesis: Diffusion models (often paired with VAEs for latent compression and Transformers for text/temporal conditioning).
 
 Best for smooth latent interpolation and fast single-pass decoding: VAEs and GANs, though diffusion and transformer hybrids now dominate general-purpose media creation.
+# 3. Generative AI applications.
+# Prompt Type: Everyday Functioning Prompt
+# Prompt:
+Explain the impact of scaling in Large Language Models (LLMs), focusing on how increasing model size, training data, and computational power affects their performance, capabilities, accuracy, and limitations, with suitable examples.
+# ChatGPT Response
+## Impact of Scaling in Large Language Models (LLMs)
+## Introduction
+Large Language Models (LLMs) are AI models trained on large amounts of text to understand and generate human language. Scaling refers to increasing the model size, training data, and computational power used to develop these models.
 
+Scaling improves the performance and capabilities of LLMs, but it also increases cost and introduces certain limitations.
+## 1. Scaling Model Size
+Model size refers to the number of parameters in an LLM. Parameters are values learned during training.
 
+Impact:
+- Improves language understanding and text generation.
+- Helps solve complex problems.
+- Enables advanced reasoning and coding.
+- Supports learning more complex patterns.
+Example: Larger GPT models can perform complex tasks such as writing programs, solving mathematical problems, and summarizing long documents more effectively than smaller models.
 
+Limitation: Larger models require more memory and computational resources.
+## 2. Scaling Training Data
+Training data refers to the text, code, and other information used to train the model.
+
+Impact:
+- Improves vocabulary and language understanding.
+- Provides knowledge across different subjects.
+- Helps the model understand different writing styles.
+- Improves performance on various tasks.
+Example: An LLM trained on books, scientific papers, and programming code can answer academic questions, explain scientific concepts, and generate code.
+
+Limitation: Poor-quality or biased data can lead to inaccurate, biased, or misleading outputs.
+## 3. Scaling Computational Power
+Computational power refers to the hardware and processing resources used for training, such as GPUs and TPUs.
+
+Impact:
+- Enables training of larger models.
+- Allows processing of more training data.
+- Improves training speed and efficiency when resources are increased.
+- Helps develop advanced AI capabilities.
+Example: Using multiple GPUs allows researchers to train large language models on billions of parameters more efficiently than using a single GPU.
+
+Limitation: Requires high electricity consumption, expensive hardware, and large infrastructure.
+## 4. Impact on Performance and Capabilities
+Scaling generally improves the ability of LLMs to:
+- Generate fluent and meaningful text.
+- Understand complex instructions.
+- Perform reasoning and problem-solving.
+- Translate languages.
+- Generate programming code.
+- Perform few-shot and zero-shot learning.
+For example, a sufficiently large LLM may learn to solve a new type of task from a few examples in a prompt, without additional training.
+## 5. Impact on Accuracy and Limitations
+Although scaling improves performance, it does not guarantee complete accuracy.
+
+Limitations include:
+- Hallucination: Generates incorrect information confidently.
+- Bias: May reproduce biases present in training data.
+- High cost: Requires expensive training and deployment.
+- Data dependency: Performance depends on training data quality.
+- Environmental impact: Large-scale training consumes significant energy.
+## Conclusion
+Scaling LLMs by increasing model size, training data, and computational power improves language understanding, reasoning, accuracy, and content generation. However, scaling also increases computational cost, energy consumption, and the risk of biased or incorrect outputs. Therefore, effective scaling requires a balance between model size, data quality, computing resources, and responsible AI development.
+# Gemini Response
+Scaling in Large Language Models (LLMs) refers to systematically increasing model size (parameters), training data (tokens), and computational power (FLOPs)—during both training and inference (test-time). Empirical scaling laws show that cross-entropy loss follows smooth power-law relationships with these resources over orders of magnitude, while capabilities and operational trade-offs shift in distinct ways.
+
+<img width="1232" height="670" alt="Screenshot 2026-11-28 191603" src="https://github.com/user-attachments/assets/539af097-0510-404e-8802-655cd2f40942" />
+
+## 1. The Three Core Dimensions of Scaling
+### Model Size (Parameters $N$)
+
+Parameters are the learnable weights and biases (attention projections, feed-forward layers, embeddings) inside the neural network.
+
+Effect: Larger parameter counts increase representational capacity, allowing the model to store richer factual associations, syntactic rules, and multi-step reasoning circuits.
+
+Example: Moving from compact models (1B–8B parameters) to frontier dense or Mixture-of-Experts (MoE) models (hundreds of billions of total parameters) improves performance on multi-step coding, nuanced instruction following, and cross-domain synthesis.
+
+### Training Data (Tokens $D$)
+
+Tokens are the subword units processed during pre-training and post-training across text, code, math, scientific literature, and synthetic data.
+
+Effect: Training on more tokens exposes the model to rarer edge cases, diverse phrasing, and specialized domains. Compute-optimal scaling (such as Chinchilla-style balance) emphasizes scaling data alongside parameters rather than over-sizing a model on too few tokens.
+
+Example: Training a smaller model (e.g., 7B–13B parameters) on 10T–15T+ tokens often outperforms an older, larger model trained on far fewer tokens for everyday coding and summarization.
+
+### Computational Power (Compute $C$)
+
+Compute is measured in floating-point operations (FLOPs) across two distinct stages:
+
+Training Compute: Determines how many parameter updates and tokens can be processed within a fixed time and hardware budget.
+
+Test-Time (Inference) Compute: Allocates extra compute when answering a prompt—such as generating extended reasoning chains ("thinking" tokens), sampling multiple candidate solutions, or verifying intermediate steps.
+
+Example: On competition math or formal logic problems, a model allowed to generate longer reasoning traces before answering frequently solves multi-step proofs that a single-pass direct answer misses.
+
+## 2. Impact on Performance, Capabilities, and Accuracy
+### Performance
+Predictable Loss Reduction: As $N$, $D$, and compute increase without bottlenecks, training and validation loss decrease smoothly along power laws, translating into higher benchmark scores across reading comprehension, translation, and code generation.
+
+Efficiency Trade-offs: Scaling data and test-time compute often yields strong gains for smaller deployed models, whereas scaling parameter count raises memory footprint and per-token latency.
+
+### Capabilities and Emergent Behavior
+In-Context Learning: Larger models trained on broad data can adapt to new tasks or output formats from a few examples in the prompt without weight updates.
+
+Multi-Step Reasoning & Tool Use: Greater capacity and reasoning-focused training enable planning, decomposing problems, writing structured code, and calling external tools or APIs more reliably.
+
+Emergent Capabilities: Certain complex behaviors—such as multi-hop symbolic manipulation, multi-step arithmetic, or nuanced analogical reasoning—appear sharply above specific scale or training thresholds where smaller models score near random chance. (Researchers also note that sharp jumps can partly reflect discontinuous evaluation metrics like exact-match accuracy over smooth underlying token probabilities.
+
+### Accuracy and Reliability
+Factual Recall & Instruction Adherence: Larger models and richer training corpora generally improve factual coverage, instruction compliance, and syntactic accuracy in generated code.
+
+Persistent Hallucinations: Bigger models do not automatically eliminate hallucinations. Because next-token prediction optimizes probability rather than ground-truth verification, a larger model can fabricate plausible-sounding citations, APIs, or historical details with high fluency and confidence.
+
+Calibration & Grounding: Accuracy on specialized or up-to-date facts depends heavily on post-training alignment, retrieval augmentation (RAG), and verification rather than raw parameter count alone.
+
+<img width="1187" height="718" alt="Screenshot 2026-11-28 192308" src="https://github.com/user-attachments/assets/bae7bb3a-d86e-4dfe-b5bb-aad66d4e4efb" />
+
+## 4. Key Limitations and Challenges of Scaling
+Compute, Energy, and Hardware Bottlenecks: Training and serving massive models require specialized accelerators, high-bandwidth memory, and substantial electrical power and data-center cooling.
+
+Diminishing Returns and Data Walls: Each order-of-magnitude improvement in benchmark accuracy can require vastly more compute, while high-quality human text is finite—pushing greater reliance on synthetic data, data filtering, and post-training/test-time compute.
+
+Latency and Deployment Constraints: Large models are costly to run at low latency, especially for long context windows (where attention memory/compute grows with sequence length) or high-concurrency applications.
+
+Safety, Bias, and Misuse Risks: Scaling can amplify ingrained societal biases, memorization of sensitive or copyrighted training snippets, and capability risks if alignment and guardrails do not scale alongside raw capability.
+
+## 5. Practical Takeaways
+Match scale to the task: Use smaller, data-rich models (or distilled models) for high-volume, low-latency tasks like classification, extraction, or routine drafting.
+
+Combine scale with grounding: Pair capable models with retrieval, execution environments (such as code sandboxes or calculators), and test-time verification when accuracy and auditability matter most.
+
+# 5. Explain about LLM and how it is built
+# Prompt Type: Experiential Perspective Prompt
+# Prompt :
+Explain Large Language Models (LLMs), their working principles, and how they are built, including data collection, preprocessing, tokenization, model training, fine-tuning, and evaluation, with suitable examples.
+# ChatGPT Response
+## Large Language Models (LLMs)
+## Introduction
+Large Language Models (LLMs) are advanced Artificial Intelligence models designed to understand, process, and generate human language. They are trained on large amounts of text and code to learn language patterns, relationships, and information.
+
+Examples include GPT, Gemini, Claude, and Llama.
+
+LLMs are used in chatbots, text generation, translation, summarization, question answering, and code generation.
+## 1. Working Principles of LLMs
+Most modern LLMs use the Transformer architecture, which contains a self-attention mechanism.
+
+The working process is:
+1. The user enters a prompt or text.
+2. The text is divided into smaller units called tokens.
+3. Tokens are converted into numerical representations.
+4. The self-attention mechanism identifies relationships between tokens.
+5. The model predicts the next token based on the previous context.
+6. The process continues until a complete response is generated.
+Example: When the user enters “Artificial Intelligence is”, the model may predict “a”, then “technology”, and continue generating a meaningful sentence.
+## 2. How LLMs Are Built
+The development of an LLM involves several important stages.
+## 1. Data Collection
+Large amounts of text and code are collected from sources such as books, websites, articles, research papers, and programming repositories.
+
+The data should be diverse, relevant, and legally appropriate.
+
+Example: Collecting English books, scientific articles, and programming code to train a language model.
+## 2. Data Preprocessing
+Collected data is cleaned and organized before training.
+
+The process includes:
+- Removing duplicate content.
+- Correcting formatting errors.
+- Removing irrelevant or poor-quality data.
+- Filtering harmful or unwanted content.
+Example: Removing repeated articles and unnecessary HTML tags from website text.
+## 3. Tokenization
+Tokenization converts text into smaller units called tokens. A token may be a word, part of a word, or a character.
+
+The tokens are converted into numerical IDs that the model can process.
+
+Example:
+
+Text: Generative AI creates content
+
+It may be divided into tokens such as:
+
+Generative | AI | creates | content
+
+Each token is assigned a numerical ID.
+## 4. Model Training
+The prepared data is given to a Transformer-based neural network.
+
+During training:
+- The model predicts missing or next tokens.
+- Its predictions are compared with the correct tokens.
+- The error is calculated using a loss function.
+- Model parameters are updated using backpropagation and optimization.
+This process is repeated many times, allowing the model to learn language patterns and knowledge.
+
+Example: The model learns that the word “electricity” is related to power, voltage, current, and electrical systems.
+## 5. Fine-Tuning
+Fine-tuning is the process of further training a pretrained LLM on specific data to improve its performance for a particular task.
+
+It may use instruction-answer pairs, domain-specific data, or human feedback.
+
+Example: A general LLM can be fine-tuned using medical question-answer data to help explain medical terminology.
+
+Fine-tuning helps the model follow instructions and specialize in particular fields.
+6. Evaluation
+The trained model is tested using separate data that was not used during training.
+
+Evaluation checks:
+- Accuracy and language quality.
+- Ability to follow instructions.
+- Reasoning and problem-solving.
+- Bias and harmful outputs.
+- Performance on unseen tasks.
+Example: Testing an LLM with mathematics questions, coding problems, and language translation tasks.
+## 3. Applications of LLMs
+
+<img width="880" height="295" alt="Screenshot 2026-11-28 193451" src="https://github.com/user-attachments/assets/0e576b15-4d25-4780-b730-2236d8e51efb" />
+
+## Conclusion
+LLMs are powerful AI models that understand and generate human language using Transformer architecture and next-token prediction. They are built through data collection, preprocessing, tokenization, model training, fine-tuning, and evaluation.
+
+These models are widely used in education, healthcare, engineering, and business. However, their performance depends on the quality of training data, computing resources, and proper evaluation. LLMs can also generate incorrect information, so their outputs should be verified when accuracy is important.
+# Gemini Response
+## 1. What Are Large Language Models (LLMs)?
+Large Language Models (LLMs) are deep neural networks—typically built on the Transformer architecture—trained on massive text, code, and multimodal corpora to understand, generate, translate, and reason over language.
+
+Rather than looking up pre-written answers in a database, an LLM learns statistical and contextual patterns across billions or hundreds of billions of parameters. Given an input sequence (prompt), it predicts a probability distribution over its vocabulary for the next token and generates responses sequentially.
+
+<img width="1247" height="710" alt="image" src="https://github.com/user-attachments/assets/cb2a9010-0358-4a60-bf0d-2c46089ea76f" />
+
+## 2. Core Working Principles
+ Embeddings and Positional Encoding:  Each input token is mapped to a dense vector (embedding) representing semantic features, combined with positional information (such as rotary position embeddings, or RoPE) so the model knows token order.
+ 
+ Self-Attention Mechanism: Every token computes Query ($Q$), Key ($K$), and Value ($V$) projections to weigh how strongly other tokens in the context window inform its representation:
+ $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}} + M\right)V$$
+ where $M$ masks future tokens during causal (left-to-right) generation. Multi-head attention (or Grouped-Query Attention, GQA) runs multiple attention subspaces in parallel to capture syntactic, semantic, and relational dependencies simultaneously.
+ 
+ Feed-Forward Networks (MLPs) & Mixture-of-Experts (MoE): Dense MLPs or routed expert sub-networks transform token representations non-linearly, storing factual and procedural patterns across layers.
+ 
+ Autoregressive Decoding: At inference, the model outputs logits over the vocabulary, converts them into probabilities via softmax, and selects tokens using strategies like greedy decoding, temperature scaling, top-$k$, or top-$p$ (nucleus) sampling.
+
+## 3. How LLMs Are Built: End-to-End Pipeline
+### Step 1: Data Collection
+Builders assemble diverse datasets across web crawls, books, scientific papers, source code repositories, encyclopedias, conversational transcripts, and curated domain corpora.
+
+Example: A general-purpose LLM might combine filtered web text (for broad world knowledge), GitHub/code repositories (for syntax, logic, and structured reasoning), and math/academic papers (for formal problem solving).
+
+### Step 2: Preprocessing
+Raw internet and repository data is noisy, redundant, and potentially harmful, so it goes through rigorous curation:
+
+Deduplication: Removing exact and near-duplicate documents (e.g., via MinHash or locality-sensitive hashing) to prevent memorization and wasted compute.
+
+Quality and Language Filtering: Dropping spam, boilerplate navigation text, corrupted encodings, and low-signal pages using heuristic rules and classifier scores.
+
+Safety, PII, and Formatting Normalization: Scrubbing personally identifiable information (PII), filtering unsafe/toxic material where appropriate, and standardizing text encoding.
+
+Example: Stripping repetitive cookie banners, duplicate scraped forum threads, and leaked API keys before training begins.
+
+### Step 3: Tokenization
+Neural networks operate on discrete integer IDs rather than raw strings. Tokenizers split text into subword units—commonly using Byte-Pair Encoding (BPE) or Unigram algorithms—balancing vocabulary size against sequence length.
+
+Example: A word like "unbelievable" might split into subwords such as ["un", "believ", "able"] (mapped to token IDs like [412, 18490, 964]), while common words like "the" stay a single token and rare technical terms or non-Latin characters fall back to smaller subwords or bytes.
+
+### Step 4: Model Training (Pre-Training)
+The base model is trained from scratch on massive GPU/TPU clusters using self-supervised next-token prediction (minimizing cross-entropy loss between predicted and actual next tokens).
+
+Example: Given "Ohm's law states that V =", the model predicts "I" with high probability and updates weights via backpropagation and optimizers (such as AdamW) across trillions of tokens to produce a base (foundation) model.
+
+### Step 5: Fine-Tuning and Alignment (Post-Training)
+A raw pre-trained model predicts continuations well, but may not answer questions concisely, follow constraints, or stay helpful and safe. Post-training refines behavior in stages:
+
+Supervised Fine-Tuning (SFT): Training on high-quality (prompt, ideal response) demonstrations across tasks like summarization, coding, Q&A, and tool calling.
+
+Preference Optimization & Reinforcement Learning: Aligning outputs with human or verifiable preferences using methods like Direct Preference Optimization (DPO), RLHF (Reinforcement Learning from Human Feedback), or RLVR (Reinforcement Learning with Verifiable Rewards) for math, logic, and code execution.
+
+Domain / Parameter-Efficient Fine-Tuning (PEFT): Adapting models to specialized tasks using techniques like LoRA (Low-Rank Adaptation), which updates small low-rank weight matrices instead of all parameters.
+
+Example: Fine-tuning a base model with SFT and DPO so that when asked "Explain recursion in 3 bullet points", it outputs three crisp bullets rather than continuing with another question.
+
+### Step 6: Evaluation
+Models are evaluated before and after deployment across multiple dimensions to catch regressions, hallucinations, and safety gaps:
+
+Automated Benchmarks: Testing knowledge, reading comprehension, math, and coding (e.g., MMLU-style knowledge tests, GSM8K/MATH-style problem sets, and HumanEval/SWE-style code execution checks).
+
+Task & Domain Evals: Measuring accuracy on real workflows, instruction adherence, JSON/schema validity, and retrieval grounding (such as RAG faithfulness).
+
+Human Preference & Safety Testing: Side-by-side human evaluations, red-teaming for prompt injection or harmful outputs, and latency/throughput benchmarking under load.
+
+Example: Running a coding model against automated unit tests on 500 programming tasks to measure pass rate alongside latency per 1,000 tokens.
 # Output:
+Comparison of ChatGPT and Gemini
 
+<img width="972" height="476" alt="Screenshot 2026-11-28 194240" src="https://github.com/user-attachments/assets/e3f3f4af-d8b7-4950-bea1-6c6b255a944f" />
+
+Both ChatGPT and Gemini are useful AI tools for engineering students. ChatGPT can be useful for detailed explanations, coding, and step-by-step problem-solving, while Gemini can be useful for quick research and multimodal tasks. Students should compare both tools using the same engineering questions and verify answers with textbooks, calculations, and reliable sources before using them in practical work.
 # Result:
+The experiment was successfully performed by using identical prompts in ChatGPT and Gemini across five Generative AI topics. The responses generated by both tools were compared based on accuracy, creativity, hallucination, reasoning ability, and response speed.
+
+From the comparison, I found that ChatGPT provided more structured, clear, detailed, and easy-to-understand responses. It explained technical concepts effectively with suitable examples and logical explanations. Gemini also provided useful responses, but I found ChatGPT more suitable for my learning requirements.
+
+Thus, the experiment helped me understand how different Generative AI tools respond to the same prompts and how prompt types influence the quality and presentation of AI-generated outputs
